@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Fauna+One&display=swap"
+        rel="stylesheet">
+</head>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0
+    }
+
+    body {
+        margin: 0 auto;
+        background-color: hsl(283, 37%, 96%);
+        color: #592148;
+    }
+
+    section {
+        margin-top: 20vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 15px;
+        align-items: center;
+    }
+
+    h1 {
+        font-family: "Cinzel", serif;
+        font-optical-sizing: auto;
+        font-weight: 600;
+        font-style: normal;
+    }
+
+    p {
+        font-family: "Cinzel", serif;
+        font-optical-sizing: auto;
+        font-weight: 200;
+        font-style: normal;
+    }
+
+</style>
+
+<body>
+<h1>Invite Page!</h1>
+        <button class="env" id="env" aria-label="Open the envelope">
+            Return to home
+            <!-- <img src="full_letter_cropped.svg" alt="full_letter" width="500" height="400"> -->
+        </button>
+</body>
+
+<script>
+        document.getElementById("env").onclick = function () {
+            window.location.href = "main.html"
+        }
+</script>
+
+</html>

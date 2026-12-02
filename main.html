@@ -5,10 +5,96 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Fauna+One&display=swap"
+        rel="stylesheet">
 </head>
 
+<style>
+    * {
+        box-sizing:border-box;
+        margin:0;
+        padding:0
+    }
+
+    body {
+        margin: 0 auto;
+        background-color: hsl(283, 37%, 96%);
+        color: #592148;
+    }
+
+    section {
+        margin-top: 20vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 15px;
+        align-items: center;
+    }
+
+    h1 {
+        font-family: "Cinzel", serif;
+        font-optical-sizing: auto;
+        font-weight: 600;
+        font-style: normal; 
+    }
+
+    p {
+          font-family: "Cinzel", serif;
+            font-optical-sizing: auto;
+            font-weight: 200;
+            font-style: normal;
+    }
+
+    img {
+        padding: 0;
+        margin: 0;
+    }
+
+    button {
+        background: none;
+        border: none;
+        padding: 0;
+        margin: 0;
+        font: inherit;
+        color: inherit;
+        appearance: none;
+    }
+
+    button:hover {
+        cursor: pointer;
+    }
+
+    #flower_design {
+        position:absolute;
+        top: 375px;
+        right: 400px;
+    }
+</style>
+
 <body>
+    <section id="intro">
+        <p class="from">You have mail from</p>
+        <h1 class="sender" id="sender">Kaylynn</h1>
+        <button id="some-button" class="env" id="env" aria-label="Open the envelope">
+            <img src="full_letter_cropped.svg" alt="full_letter" width="500" height="400">
+        </button>
+        <p class="hint">Click envelope to open</p>
+    </section>
+    <img id="flower_design" src="flower_design.svg" alt="full_letter" width="500" height="400">
 
 </body>
+
+<script>
+    document.getElementById("some-button").onclick = function () {
+        window.location.href = "invite.html"
+    }
+</script>
 
 </html>
