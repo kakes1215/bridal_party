@@ -52,20 +52,211 @@
         font-style: normal;
     }
 
+    svg {
+        height: 500px;
+    }
+
+    /* ---------- COLLAGE GRID ---------- */
+    .collage {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        grid-template-rows: repeat(15, 52px);
+        width: min(640px, 100%);
+        margin: 20px auto;
+    }
+
+    .collage>* {
+        min-width: 0;
+        min-height: 0;
+    }
+
+    /* images and svgs fill whatever grid area they are placed in */
+    .collage img,
+    .collage svg {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    /* envelope (back layer) */
+    .envelope {
+        grid-column: 4 / 9;
+        grid-row: 1 / 7;
+        z-index: 1;
+    }
+
+    /* name box sits on the envelope, top right */
+    .name-box {
+        grid-column: 7 / 11;
+        grid-row: 2 / 5;
+        z-index: 2;
+    }
+
+    /* flower overlaps the name box and the blue card area */
+    .flower {
+        grid-column: 9 / 11;
+        grid-row: 4 / 7;
+        z-index: 3;
+    }
+
+    /* illustration box sits where the blue card goes */
+    .illustration {
+        grid-column: 7 / 11;
+        grid-row: 6 / 11;
+        justify-self: center;
+        align-self: center;
+        z-index: 2;
+    }
+
+    /* wedding symbol circle overlaps the top of the blue card */
+    .symbol {
+        grid-column: 8 / 9;
+        grid-row: 6 / 7;
+        justify-self: center;
+        align-self: start;
+        z-index: 3;
+    }
+
+    /* wedding colors oval (art on top of the placeholder box) */
+    .colors-box {
+        grid-column: 3 / 7;
+        grid-row: 7 / 10;
+        z-index: 3;
+    }
+
+    .colors-art {
+        grid-column: 3 / 7;
+        grid-row: 7 / 10;
+        z-index: 4;
+    }
+
+    /* bridal party frame, bottom left */
+    .bridal {
+        grid-column: 3 / 8;
+        grid-row: 9 / 15;
+        z-index: 1;
+    }
+
+    /* date and location card overlaps the blue card and bridal party */
+    .date {
+        grid-column: 7 / 10;
+        grid-row: 10 / 12;
+        z-index: 5;
+    }
 </style>
 
 <body>
-<h1>Invite Page!</h1>
-        <button class="env" id="env" aria-label="Open the envelope">
-            Return to home
-            <!-- <img src="full_letter_cropped.svg" alt="full_letter" width="500" height="400"> -->
-        </button>
+    <div class="collage">
+
+        <img class="envelope" src="full_letter_cropped.svg" alt="full_letter">
+
+        <!--Name Box-->
+        <div class="name-box"
+            style="background-color: tan; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+            <h1>Kori</h1>
+            <p>Will you be my maid of honor?</p>
+        </div>
+
+        <img class="flower" src="flower.svg" alt="flower">
+
+        <!--Wedding Symbol-->
+        <div class="symbol" style="background-color: #592148; border-radius: 50%; height: 64px; width: 64px;">
+            <p style="color: palevioletred;">Wedding Symbol</p>
+        </div>
+
+        <div class="illustration"
+            style="background-color: #592148; height: 200px; width: 200px; display: flex; justify-content: center; align-items: center;">
+            <p style="color: white;">Some illustration here???</p>
+        </div>
+
+        <!--Wedding Colors-->
+        <div class="colors-box"
+            style="background-color: tan; border-radius: 50%; display: flex; justify-content: center; align-items: center;">
+            <p style="color: palevioletred;">Wedding Colors</p>
+        </div>
+        <img class="colors-art" src="oval_card.svg" alt="oval_card">
+
+        <!--BRIDAL PARTY-->
+        <svg class="bridal frame" viewBox="0 0 360 540">
+            <path
+                d="M40 8 H140 Q180 38 220 8 H320 Q320 48 352 48 V492 Q320 492 320 532 H220 Q180 502 140 532 H40 Q40 492 8 492 V48 Q40 48 40 8 Z"
+                fill="#faf1e8" stroke="#a8b0b0" stroke-width="10" />
+            <path
+                d="M60 30 H135 Q180 62 225 30 H300 Q300 66 332 66 V474 Q300 474 300 510 H225 Q180 478 135 510 H60 Q60 474 28 474 V66 Q60 66 60 30 Z"
+                fill="none" stroke="#a8b0b0" stroke-width="3" />
+
+            <!-- Title -->
+            <text x="180" y="115" text-anchor="middle" font-family="Georgia, serif" font-size="32" fill="#4a4a4a">Bridal
+                Party</text>
+
+            <!-- Divider -->
+            <line x1="130" y1="138" x2="230" y2="138" stroke="#a8b0b0" stroke-width="2" />
+
+            <!-- Maid of Honor -->
+            <text x="180" y="188" text-anchor="middle" font-family="Georgia, serif" font-size="13" letter-spacing="2"
+                fill="#8a9090">MAID OF HONOR</text>
+            <text x="180" y="218" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#4a4a4a">Kori
+                Diaz</text>
+
+            <!-- Bridesmaid 1 -->
+            <text x="180" y="272" text-anchor="middle" font-family="Georgia, serif" font-size="13" letter-spacing="2"
+                fill="#8a9090">BRIDESMAID</text>
+            <text x="180" y="302" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#4a4a4a">Connie
+                Schott</text>
+
+            <!-- Bridesmaid 2 -->
+            <text x="180" y="344" text-anchor="middle" font-family="Georgia, serif" font-size="13" letter-spacing="2"
+                fill="#8a9090">BRIDESMAID</text>
+            <text x="180" y="374" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#4a4a4a">Katie
+                Schott</text>
+
+            <!-- Bridesmaid 3 -->
+            <text x="180" y="416" text-anchor="middle" font-family="Georgia, serif" font-size="13" letter-spacing="2"
+                fill="#8a9090">BRIDESMAID</text>
+            <text x="180" y="446" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#4a4a4a">Hannah
+                Richardson</text>
+        </svg>
+
+        <!--Date and Location Card-->
+        <svg class="date" viewBox="0 0 360 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Label">
+            <defs>
+                <path id="lbl" d="M180 14 C215 14 238 30 255 50 H272 V68 H292
+                                 C325 88 345 118 345 145 C345 172 325 202 292 222
+                                 H272 V240 H255 C238 260 215 276 180 276
+                                 C145 276 122 260 105 240 H88 V222 H68
+                                 C35 202 15 172 15 145 C15 118 35 88 68 68
+                                 H88 V50 H105 C122 30 145 14 180 14 Z" />
+            </defs>
+
+            <!-- Outer outline + fill -->
+            <use href="#lbl" fill="#f2f2f2" stroke="#7a7a7a" stroke-width="1.5" />
+
+            <!-- Second outline, scaled in slightly -->
+            <use href="#lbl" fill="none" stroke="#7a7a7a" stroke-width="1.5" vector-effect="non-scaling-stroke"
+                transform="translate(180 145) scale(0.975) translate(-180 -145)" />
+
+            <!-- Third outline, scaled in a bit more -->
+            <use href="#lbl" fill="none" stroke="#7a7a7a" stroke-width="1.5" vector-effect="non-scaling-stroke"
+                transform="translate(180 145) scale(0.95) translate(-180 -145)" />
+
+            <text x="180" y="140" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#4a4a4a">May
+                21, 2027</text>
+            <text x="180" y="160" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#4a4a4a">Saint
+                Louis MO</text>
+        </svg>
+
+    </div>
+
+    <button class="env" id="env" aria-label="Open the envelope">
+        Return to home
+        <!-- <img src="full_letter_cropped.svg" alt="full_letter" width="500" height="400"> -->
+    </button>
 </body>
 
 <script>
-        document.getElementById("env").onclick = function () {
-            window.location.href = "main.html"
-        }
+    document.getElementById("env").onclick = function () {
+        window.location.href = "main.html"
+    }
 </script>
 
 </html>
