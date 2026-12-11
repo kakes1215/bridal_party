@@ -25,6 +25,37 @@
         color: #592148;
         padding: 48px 20px;
         overflow-x: hidden;
+        scrollbar-width: thin;
+        scrollbar-color: #592148 #ead7ef;
+    }
+
+    ::-webkit-scrollbar {
+        width: 12px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background-color: #ead7ef;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background-color: #592148;
+        border-radius: 10px;
+        border: 3px solid #ead7ef;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background-color: #726d2c;
+    }
+
+    .bg-image {
+        position: fixed;
+        inset: 0;
+        background-image: url('test.png');
+        background-size: cover;
+        background-position: center;
+        opacity: 0.16;
+        z-index: -1;
+        pointer-events: none;
     }
 
     h1 {
@@ -303,6 +334,273 @@
         z-index: 5;
     }
 
+    /* ---------- BRIDESMAID COLOR + DRESS REVEAL (hover, sticky) ---------- */
+    .bm-card {
+        grid-column: 10 / 13;
+        grid-row: 9 / 15;
+        z-index: 4;
+    }
+
+    .bm-box {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background-color: #ead7ef;
+        border-radius: 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        cursor: pointer;
+        overflow: hidden;
+    }
+
+    .bm-prompt {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        text-align: center;
+        font-family: "Cinzel", serif;
+        font-size: 13px;
+        letter-spacing: 0.5px;
+        color: #592148;
+        opacity: 1;
+        transition: opacity 0.5s ease;
+    }
+
+    .bm-reveal {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 16px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.5s ease;
+    }
+
+    .bm-box.revealed .bm-prompt {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .bm-box.revealed .bm-reveal {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .bm-swatch {
+        display: block;
+        width: 70%;
+        height: 12px;
+        border-radius: 6px;
+        flex-shrink: 0;
+    }
+
+    .bm-reveal img {
+        display: block;
+        width: 100%;
+        height: auto;
+        flex: 1 1 0;
+        min-height: 0;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+
+    /* ---------- MORE DETAILS ---------- */
+    .more-details {
+        width: min(900px, 96vw);
+        margin: 10px auto 40px;
+        padding: 36px 24px;
+        background-color: #faf1e8;
+        border-radius: 24px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        text-align: center;
+    }
+
+    .md-heading {
+        font-family: "Cinzel", serif;
+        font-weight: 600;
+        font-size: clamp(1.6rem, 4vw, 2.1rem);
+        letter-spacing: 1px;
+        color: #592148;
+        margin-bottom: 24px;
+    }
+
+    .md-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 28px 20px;
+    }
+
+    .md-col {
+        flex: 1 1 170px;
+        max-width: 220px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .md-icon {
+        width: 50px;
+        height: 50px;
+        color: #726d2c;
+        margin-bottom: 4px;
+    }
+
+    .md-dress-chip {
+        display: inline-block;
+        width: 26px;
+        height: 42px;
+        border-radius: 13px 13px 16px 16px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+        margin-bottom: 8px;
+    }
+
+    .md-title {
+        font-family: "Cinzel", serif;
+        font-weight: 600;
+        font-size: 15px;
+        letter-spacing: 1px;
+        color: #592148;
+        margin-bottom: 4px;
+    }
+
+    .md-text {
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    .md-note {
+        font-size: 11px;
+        opacity: 0.6;
+        font-style: italic;
+        margin-top: 4px;
+    }
+
+    /* ---------- RSVP FORM ---------- */
+    .rsvp-section {
+        width: min(900px, 96vw);
+        margin: 10px auto 40px;
+        padding: 36px 24px;
+        background-color: #faf1e8;
+        border-radius: 24px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        text-align: center;
+    }
+
+    .rsvp-heading {
+        font-family: "Cinzel", serif;
+        font-weight: 600;
+        font-size: clamp(1.6rem, 4vw, 2.1rem);
+        letter-spacing: 1px;
+        color: #592148;
+        margin-bottom: 24px;
+    }
+
+    .rsvp-form {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .rsvp-label {
+        font-family: "Cinzel", serif;
+        font-size: 12px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: #592148;
+        margin-bottom: -10px;
+    }
+
+    .rsvp-input {
+        width: min(320px, 80%);
+        padding: 10px 16px;
+        border-radius: 30px;
+        border: 1px solid #a8b0b0;
+        font-family: "Fauna One", serif;
+        font-size: 15px;
+        color: #592148;
+        background-color: #fff;
+    }
+
+    .rsvp-input:focus {
+        outline: 2px solid #d7c0dd;
+    }
+
+    .rsvp-choice-row {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .rsvp-radio {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .rsvp-check {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 24px;
+        border-radius: 16px;
+        background-color: #ead7ef;
+        border: 2px solid transparent;
+        font-family: "Cinzel", serif;
+        font-size: 14px;
+        letter-spacing: 1px;
+        color: #592148;
+        cursor: pointer;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .rsvp-check-box {
+        position: relative;
+        width: 20px;
+        height: 20px;
+        border-radius: 6px;
+        border: 2px solid #592148;
+        background-color: #fff;
+        flex-shrink: 0;
+        transition: background-color 0.2s ease;
+    }
+
+    .rsvp-radio:checked+.rsvp-check .rsvp-check-box {
+        background-color: #592148;
+    }
+
+    .rsvp-radio:checked+.rsvp-check .rsvp-check-box::after {
+        content: "";
+        position: absolute;
+        left: 6px;
+        top: 2px;
+        width: 5px;
+        height: 10px;
+        border: solid white;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+    }
+
+    .rsvp-radio:checked+.rsvp-check {
+        background-color: #d7c0dd;
+        border-color: #592148;
+    }
+
+    .rsvp-radio:focus-visible+.rsvp-check {
+        outline: 2px solid #592148;
+        outline-offset: 2px;
+    }
+
     .reset-wrap {
         display: flex;
         justify-content: center;
@@ -328,6 +626,8 @@
 </style>
 
 <body>
+
+    <div class="bg-image"></div>
 
     <section class="intro" id="intro">
         <p class="from">You have mail from</p>
@@ -481,7 +781,81 @@
                     Shields Residence</text>
             </svg>
 
+            <!--Bridesmaid color + dress reveal (test, one bridesmaid)-->
+            <div class="bm-card" style="--i:9">
+                <div class="bm-box" id="bmBox" tabindex="0">
+                    <p class="bm-prompt">Hover to see your dress color</p>
+                    <div class="bm-reveal">
+                        <span class="bm-swatch" style="background-color: #92946f;"></span>
+                        <img src="test1.jpeg" alt="Potential dress style">
+                    </div>
+                </div>
+            </div>
+
         </div>
+
+        <!--MORE DETAILS-->
+        <section class="more-details">
+            <h2 class="md-heading">More Details</h2>
+            <div class="md-row">
+                <div class="md-col">
+                    <svg class="md-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 14 H38 V20 H10 Z" />
+                        <line x1="13" y1="20" x2="13" y2="34" />
+                        <line x1="19" y1="20" x2="19" y2="34" />
+                        <line x1="25" y1="20" x2="25" y2="34" />
+                        <line x1="31" y1="20" x2="31" y2="34" />
+                        <line x1="35" y1="20" x2="35" y2="30" />
+                    </svg>
+                    <h3 class="md-title">Hair &amp; Makeup</h3>
+                    <p class="md-text">Artist and appointment time are still being finalized.</p>
+                    <p class="md-note">Details coming soon</p>
+                </div>
+                <div class="md-col">
+                    <svg class="md-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M24 40 C10 30 6 22 6 15 C6 9 11 6 16 6 C20 6 23 9 24 12 C25 9 28 6 32 6 C37 6 42 9 42 15 C42 22 38 30 24 40 Z" />
+                    </svg>
+                    <h3 class="md-title">Commitment</h3>
+                    <p class="md-text">Cost and event attendance expectations will be shared closer to the date.</p>
+                    <p class="md-note">Details coming soon</p>
+                </div>
+                <div class="md-col">
+                    <span class="md-dress-chip" style="background-color: #92946f;"></span>
+                    <h3 class="md-title">Dress</h3>
+                    <p class="md-text">Variety of colors + styles from Azazie.</p>
+                </div>
+            </div>
+        </section>
+
+        <!--RSVP FORM-->
+        <section class="rsvp-section">
+            <h2 class="rsvp-heading">Say Yes!</h2>
+            <form class="rsvp-form" action="https://formspree.io/f/mnpvpqwd" method="POST">
+                <div>
+                    <label class="rsvp-label" for="rsvp-name">Your Name</label><br>
+                    <input class="rsvp-input" type="text" id="rsvp-name" name="name" required>
+                </div>
+
+                <div class="rsvp-choice-row">
+                    <input class="rsvp-radio" type="radio" id="rsvp-yes" name="answer" value="Yes" required>
+                    <label class="rsvp-check" for="rsvp-yes">
+                        <span class="rsvp-check-box"></span>
+                        Yes!
+                    </label>
+
+                    <input class="rsvp-radio" type="radio" id="rsvp-no" name="answer" value="No">
+                    <label class="rsvp-check" for="rsvp-no">
+                        <span class="rsvp-check-box"></span>
+                        No
+                    </label>
+                </div>
+
+                <button class="env" type="submit">Send Response</button>
+            </form>
+        </section>
 
         <div class="reset-wrap">
             <button class="env" id="resetBtn">Return to envelope</button>
@@ -507,6 +881,11 @@
         }, 600);
     });
 
+    const bmBox = document.getElementById("bmBox");
+    bmBox.addEventListener("mouseenter", () => bmBox.classList.add("revealed"));
+    bmBox.addEventListener("focus", () => bmBox.classList.add("revealed"));
+    bmBox.addEventListener("click", () => bmBox.classList.add("revealed"));
+
     resetBtn.addEventListener("click", () => {
         content.classList.remove("show");
         content.style.display = "none";
@@ -516,6 +895,7 @@
         requestAnimationFrame(() => intro.classList.remove("closing"));
         window.scrollTo({ top: 0, behavior: "smooth" });
     });
+
 </script>
 
 </html>
