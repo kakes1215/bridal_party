@@ -4,97 +4,518 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Will you be my Maid of Honor?</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap" rel="stylesheet">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Fauna+One&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Fauna+One&family=Mrs+Saint+Delafield&display=swap"
         rel="stylesheet">
 </head>
 
 <style>
     * {
-        box-sizing:border-box;
-        margin:0;
-        padding:0
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0
     }
 
     body {
-        margin: 0 auto;
-        background-color: hsl(283, 37%, 96%);
+        min-height: 100vh;
+        background-color: #d9e9fa;
         color: #592148;
-    }
-
-    section {
-        margin-top: 20vh;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        gap: 15px;
-        align-items: center;
+        padding: 48px 20px;
+        overflow-x: hidden;
     }
 
     h1 {
         font-family: "Cinzel", serif;
         font-optical-sizing: auto;
         font-weight: 600;
-        font-style: normal; 
+        font-style: normal;
     }
 
     p {
-          font-family: "Cinzel", serif;
-            font-optical-sizing: auto;
-            font-weight: 200;
-            font-style: normal;
+        font-family: "Fauna One", serif;
+        font-optical-sizing: auto;
+        font-weight: 200;
+        font-style: normal;
     }
 
-    img {
-        padding: 0;
-        margin: 0;
+    /* ---------- INTRO (closed envelope) ---------- */
+    .intro {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        min-height: 70vh;
+        justify-content: center;
+        text-align: center;
+        transition: opacity 0.6s ease, transform 0.6s ease;
     }
 
-    button {
+    .intro.closing {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.92);
+        pointer-events: none;
+    }
+
+    .intro .from {
+        letter-spacing: 3px;
+        font-size: 14px;
+    }
+
+    .intro .sender {
+        font-size: clamp(2.4rem, 7vw, 3.6rem);
+    }
+
+    .envelope-btn {
         background: none;
         border: none;
         padding: 0;
-        margin: 0;
-        font: inherit;
-        color: inherit;
-        appearance: none;
-    }
-
-    button:hover {
+        margin: 12px 0;
         cursor: pointer;
     }
 
-    #flower_design {
-        position:absolute;
-        top: 375px;
-        right: 400px;
+    .envelope-img {
+        display: block;
+        width: min(460px, 72vw);
+        animation: float 3.5s ease-in-out infinite;
+        transition: transform 0.25s ease;
+    }
+
+    .envelope-btn:hover .envelope-img,
+    .envelope-btn:active .envelope-img {
+        animation-play-state: paused;
+    }
+
+    .envelope-btn:hover .envelope-img {
+        transform: scale(1.03);
+    }
+
+    .envelope-btn:active .envelope-img {
+        transform: scale(0.97);
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+
+    .intro .hint {
+        font-size: 13px;
+        letter-spacing: 1px;
+        opacity: 0.75;
+        animation: pulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { opacity: 0.45; }
+        50% { opacity: 0.9; }
+    }
+
+    /* ---------- CONTENT (revealed on open) ---------- */
+    .content {
+        display: none;
+    }
+
+    @keyframes riseIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px) scale(0.96);
+        }
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    /* ---------- COLLAGE GRID ---------- */
+    .collage {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        grid-template-rows: repeat(15, 70px);
+        width: min(900px, 96vw);
+        margin: 0 auto 36px;
+    }
+
+    .collage>* {
+        min-width: 0;
+        min-height: 0;
+        opacity: 0;
+    }
+
+    .content.show .collage>* {
+        animation: riseIn 0.7s ease both;
+        animation-delay: calc(var(--i) * 0.12s);
+    }
+
+    /* images and svgs fill whatever grid area they are placed in */
+    .collage img,
+    .collage svg {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    /* envelope (back layer) */
+    .envelope {
+        grid-column: 4 / 9;
+        grid-row: 1 / 7;
+        z-index: 1;
+    }
+
+    /* name box sits on the envelope, top right */
+    .name-box {
+        grid-column: 7 / 11;
+        grid-row: 2 / 5;
+        z-index: 2;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .name-frame {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .name-content {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 20px;
+        text-align: center;
+    }
+
+    .script-name {
+        font-size: clamp(2rem, 6vw, 2.5rem);
+        color: #592148;
+        line-height: 1;
+    }
+
+    .proposal-text {
+        font-family: "Cinzel", serif;
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        font-weight: 500;
+        color: #592148;
+        line-height: 1.7;
+    }
+
+    .name-content .divider-orn {
+        width: 78px;
+        height: 12px;
+        flex-shrink: 0;
+    }
+
+    /* flower overlaps the name box and the blue card area */
+    .flower {
+        grid-column: 9 / 11;
+        grid-row: 4 / 7;
+        z-index: 3;
+    }
+
+    /* illustration box sits where the blue card goes */
+    .illustration {
+        grid-column: 7 / 11;
+        grid-row: 6 / 11;
+        justify-self: center;
+        align-self: center;
+        z-index: 2;
+    }
+
+    /* wedding symbol circle overlaps the top of the blue card */
+    .symbol {
+        grid-column: 8 / 9;
+        grid-row: 6 / 7;
+        justify-self: center;
+        align-self: start;
+        z-index: 3;
+    }
+
+    /* wedding colors card */
+    .colors-box {
+        grid-column: 3 / 7;
+        grid-row: 7 / 10;
+        z-index: 3;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .colors-frame {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .colors-content {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 18px;
+    }
+
+    .colors-label {
+        font-family: "Cinzel", serif;
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        font-weight: 500;
+        color: #592148;
+    }
+
+    .swatch-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        gap: 10px 14px;
+    }
+
+    .swatch {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    }
+
+    /* bridal party frame, bottom left */
+    .bridal {
+        grid-column: 3 / 8;
+        grid-row: 9 / 15;
+        z-index: 1;
+    }
+
+    /* date and location card overlaps the blue card and bridal party */
+    .date {
+        grid-column: 7 / 10;
+        grid-row: 10 / 12;
+        z-index: 5;
+    }
+
+    .reset-wrap {
+        display: flex;
+        justify-content: center;
+        margin-top: 12px;
+    }
+
+    .env {
+        font-family: "Cinzel", serif;
+        font-size: 14px;
+        letter-spacing: 1px;
+        color: #592148;
+        background-color: #ead7ef;
+        border: none;
+        border-radius: 30px;
+        padding: 14px 32px;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+    }
+
+    .env:hover {
+        background-color: #d7c0dd;
     }
 </style>
 
 <body>
-    <section id="intro">
+
+    <section class="intro" id="intro">
         <p class="from">You have mail from</p>
-        <h1 class="sender" id="sender">Kaylynn</h1>
-        <button id="some-button" class="env" id="env" aria-label="Open the envelope">
-            <img src="full_letter_cropped.svg" alt="full_letter" width="500" height="400">
+        <h1 class="sender">Kaylynn</h1>
+        <button id="envelopeBtn" class="envelope-btn" aria-label="Open the envelope">
+            <img class="envelope-img" src="full_letter_cropped.svg" alt="full_letter">
         </button>
         <p class="hint">Click envelope to open</p>
     </section>
-    <img id="flower_design" src="flower_design.svg" alt="full_letter" width="500" height="400">
+
+    <div class="content" id="content" aria-hidden="true">
+        <div class="collage">
+
+            <img class="envelope" style="--i:1" src="full_letter_cropped.svg" alt="full_letter">
+
+            <!--Name Box-->
+            <div class="name-box" style="--i:2">
+                <svg class="name-frame" viewBox="0 0 270 190" preserveAspectRatio="none" aria-hidden="true">
+                    <rect x="6" y="6" width="258" height="178" rx="26" fill="#f7ecf4" stroke="#592148"
+                        stroke-width="1.5" />
+                    <rect x="14" y="14" width="242" height="162" rx="20" fill="none" stroke="#592148"
+                        stroke-width="1" />
+
+                    <!-- corner sprig, top-left -->
+                    <g stroke="#592148" stroke-width="1.2" fill="none" opacity="0.7" stroke-linecap="round">
+                        <path d="M18 20 C26 28 30 22 40 34" />
+                        <path d="M24 24 C20 30 24 36 20 42" />
+                    </g>
+                    <g fill="#92946f" opacity="0.85">
+                        <circle cx="40" cy="34" r="3" />
+                        <circle cx="20" cy="42" r="2.2" />
+                    </g>
+
+                    <!-- corner sprig, bottom-right (mirrored) -->
+                    <g stroke="#592148" stroke-width="1.2" fill="none" opacity="0.7" stroke-linecap="round"
+                        transform="translate(270,190) rotate(180)">
+                        <path d="M18 20 C26 28 30 22 40 34" />
+                        <path d="M24 24 C20 30 24 36 20 42" />
+                    </g>
+                    <g fill="#92946f" opacity="0.85" transform="translate(270,190) rotate(180)">
+                        <circle cx="40" cy="34" r="3" />
+                        <circle cx="20" cy="42" r="2.2" />
+                    </g>
+                </svg>
+
+                <div class="name-content">
+                    <h1 class="script-name">Kori</h1>
+                    <svg class="divider-orn" width="78" height="12" viewBox="0 0 90 14" aria-hidden="true">
+                        <line x1="0" y1="7" x2="32" y2="7" stroke="#592148" stroke-width="1" />
+                        <circle cx="45" cy="7" r="3" fill="none" stroke="#592148" stroke-width="1" />
+                        <line x1="58" y1="7" x2="90" y2="7" stroke="#592148" stroke-width="1" />
+                    </svg>
+                    <p class="proposal-text">Will you be my<br>maid of honor?</p>
+                </div>
+            </div>
+
+            <img class="flower" style="--i:3" src="flower.svg" alt="flower">
+
+            <!--Wedding Symbol-->
+            <div class="symbol" style="--i:4">
+                <img src="stamp_logo.svg" alt="stamp_logo">
+            </div>
+
+            <div class="illustration" style="--i:5">
+                <img src="location_date_card.svg" alt="location_date_card">
+            </div>
+
+            <!--Wedding Colors-->
+            <div class="colors-box" style="--i:6">
+                <img class="colors-frame" src="color_card_bg.svg" alt="" aria-hidden="true">
+
+                <div class="colors-content">
+                    <p class="colors-label">Our Colors</p>
+                    <div class="swatch-grid">
+                        <span class="swatch" style="background-color: #92946f;"></span>
+                        <span class="swatch" style="background-color: #592148;"></span>
+                        <span class="swatch" style="background-color: #bfd5eb;"></span>
+                        <span class="swatch" style="background-color: #726d2c;"></span>
+                        <span class="swatch" style="background-color: #141937;"></span>
+                        <span class="swatch" style="background-color: #d7c0dd;"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!--BRIDAL PARTY-->
+            <svg class="bridal frame" style="--i:7" viewBox="0 0 360 540">
+                <path
+                    d="M40 8 H140 Q180 38 220 8 H320 Q320 48 352 48 V492 Q320 492 320 532 H220 Q180 502 140 532 H40 Q40 492 8 492 V48 Q40 48 40 8 Z"
+                    fill="#faf1e8" stroke="#a8b0b0" stroke-width="10" />
+                <path
+                    d="M60 30 H135 Q180 62 225 30 H300 Q300 66 332 66 V474 Q300 474 300 510 H225 Q180 478 135 510 H60 Q60 474 28 474 V66 Q60 66 60 30 Z"
+                    fill="none" stroke="#a8b0b0" stroke-width="3" />
+
+                <!-- Title -->
+                <text x="180" y="115" text-anchor="middle" font-family="Georgia, serif" font-size="32" fill="#4a4a4a">Bridal
+                    Party</text>
+
+                <!-- Divider -->
+                <line x1="130" y1="138" x2="230" y2="138" stroke="#a8b0b0" stroke-width="2" />
+
+                <!-- Maid of Honor -->
+                <text x="180" y="188" text-anchor="middle" font-family="Georgia, serif" font-size="13" letter-spacing="2"
+                    fill="#8a9090">MAID OF HONOR</text>
+                <text x="180" y="218" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#4a4a4a">Kori
+                    Diaz</text>
+
+                <!-- Bridesmaid 1 -->
+                <text x="180" y="272" text-anchor="middle" font-family="Georgia, serif" font-size="13" letter-spacing="2"
+                    fill="#8a9090">BRIDESMAID</text>
+                <text x="180" y="302" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#4a4a4a">Connie
+                    Schott</text>
+
+                <!-- Bridesmaid 2 -->
+                <text x="180" y="344" text-anchor="middle" font-family="Georgia, serif" font-size="13" letter-spacing="2"
+                    fill="#8a9090">BRIDESMAID</text>
+                <text x="180" y="374" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#4a4a4a">Katie
+                    Schott</text>
+
+                <!-- Bridesmaid 3 -->
+                <text x="180" y="416" text-anchor="middle" font-family="Georgia, serif" font-size="13" letter-spacing="2"
+                    fill="#8a9090">BRIDESMAID</text>
+                <text x="180" y="446" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#4a4a4a">Hannah
+                    Richardson</text>
+            </svg>
+
+            <!--Date and Location Card-->
+            <svg class="date" style="--i:8" viewBox="0 0 360 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Label">
+                <defs>
+                    <path id="lbl" d="M180 14 C215 14 238 30 255 50 H272 V68 H292
+                                     C325 88 345 118 345 145 C345 172 325 202 292 222
+                                     H272 V240 H255 C238 260 215 276 180 276
+                                     C145 276 122 260 105 240 H88 V222 H68
+                                     C35 202 15 172 15 145 C15 118 35 88 68 68
+                                     H88 V50 H105 C122 30 145 14 180 14 Z" />
+                </defs>
+
+                <!-- Outer outline + fill -->
+                <use href="#lbl" fill="#f2f2f2" stroke="#7a7a7a" stroke-width="1.5" />
+
+                <!-- Second outline, scaled in slightly -->
+                <use href="#lbl" fill="none" stroke="#7a7a7a" stroke-width="1.5" vector-effect="non-scaling-stroke"
+                    transform="translate(180 145) scale(0.975) translate(-180 -145)" />
+
+                <!-- Third outline, scaled in a bit more -->
+                <use href="#lbl" fill="none" stroke="#7a7a7a" stroke-width="1.5" vector-effect="non-scaling-stroke"
+                    transform="translate(180 145) scale(0.95) translate(-180 -145)" />
+
+                <text x="180" y="140" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#4a4a4a">October
+                    17, 2026</text>
+                <text x="180" y="160" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#4a4a4a">The
+                    Shields Residence</text>
+            </svg>
+
+        </div>
+
+        <div class="reset-wrap">
+            <button class="env" id="resetBtn">Return to envelope</button>
+        </div>
+    </div>
 
 </body>
 
 <script>
-    document.getElementById("some-button").onclick = function () {
-        window.location.href = "invite.html"
-    }
+    const intro = document.getElementById("intro");
+    const content = document.getElementById("content");
+    const envelopeBtn = document.getElementById("envelopeBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    envelopeBtn.addEventListener("click", () => {
+        intro.classList.add("closing");
+        intro.setAttribute("aria-hidden", "true");
+        setTimeout(() => {
+            intro.style.display = "none";
+            content.style.display = "block";
+            content.setAttribute("aria-hidden", "false");
+            requestAnimationFrame(() => content.classList.add("show"));
+        }, 600);
+    });
+
+    resetBtn.addEventListener("click", () => {
+        content.classList.remove("show");
+        content.style.display = "none";
+        content.setAttribute("aria-hidden", "true");
+        intro.style.display = "flex";
+        intro.setAttribute("aria-hidden", "false");
+        requestAnimationFrame(() => intro.classList.remove("closing"));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
 </script>
 
 </html>
