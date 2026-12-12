@@ -176,6 +176,22 @@
         }
     }
 
+    @keyframes emergeUp {
+        from {
+            opacity: 0;
+            transform: translateY(90px) scale(0.85);
+        }
+
+        60% {
+            opacity: 1;
+        }
+
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
     /* ---------- COLLAGE GRID ---------- */
     .collage {
         display: grid;
@@ -192,8 +208,13 @@
     }
 
     .content.show .collage>* {
-        animation: riseIn 0.7s ease both;
+        animation: emergeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
         animation-delay: calc(var(--i) * 0.12s);
+    }
+
+    .content.show .collage>.envelope {
+        animation: riseIn 0.7s ease both;
+        animation-delay: 0s;
     }
 
     /* images and svgs fill whatever grid area they are placed in */
@@ -241,8 +262,8 @@
 
     /* name box sits on the envelope, top right */
     .name-box {
-        grid-column: 5 / 9;
-        grid-row: 2 / 5;
+        grid-column: 3 / 12;
+        grid-row: 9 / 19;
         z-index: 2;
         position: relative;
         display: flex;
@@ -699,13 +720,14 @@
 
             <!--Name Box-->
             <div class="name-box" style="--i:2">
-                <svg class="name-frame" viewBox="0 0 270 190" preserveAspectRatio="none" aria-hidden="true">
+                <img class="name-frame" style="--i:2" src="final_card3.png" alt="card">
+
+                <!-- <svg class="name-frame" viewBox="0 0 270 190" preserveAspectRatio="none" aria-hidden="true">
                     <rect x="6" y="6" width="258" height="178" rx="26" fill="#f7ecf4" stroke="#592148"
                         stroke-width="1.5" />
                     <rect x="14" y="14" width="242" height="162" rx="20" fill="none" stroke="#592148"
                         stroke-width="1" />
 
-                    <!-- corner sprig, top-left -->
                     <g stroke="#592148" stroke-width="1.2" fill="none" opacity="0.7" stroke-linecap="round">
                         <path d="M18 20 C26 28 30 22 40 34" />
                         <path d="M24 24 C20 30 24 36 20 42" />
@@ -715,7 +737,6 @@
                         <circle cx="20" cy="42" r="2.2" />
                     </g>
 
-                    <!-- corner sprig, bottom-right (mirrored) -->
                     <g stroke="#592148" stroke-width="1.2" fill="none" opacity="0.7" stroke-linecap="round"
                         transform="translate(270,190) rotate(180)">
                         <path d="M18 20 C26 28 30 22 40 34" />
@@ -725,9 +746,9 @@
                         <circle cx="40" cy="34" r="3" />
                         <circle cx="20" cy="42" r="2.2" />
                     </g>
-                </svg>
+                </svg> -->
 
-                <div class="name-content">
+                <!-- <div class="name-content">
                     <h1 class="script-name">Kori</h1>
                     <svg class="divider-orn" width="78" height="12" viewBox="0 0 90 14" aria-hidden="true">
                         <line x1="0" y1="7" x2="32" y2="7" stroke="#592148" stroke-width="1" />
@@ -735,15 +756,15 @@
                         <line x1="58" y1="7" x2="90" y2="7" stroke="#592148" stroke-width="1" />
                     </svg>
                     <p class="proposal-text">Will you be my<br>maid of honor?</p>
-                </div>
+                </div> -->
             </div>
 
             <!-- <img class="flower" style="--i:3" src="flower.svg" alt="flower"> -->
 
             <!--Wedding Symbol-->
-            <div class="symbol" style="--i:4">
+            <!-- <div class="symbol" style="--i:4">
                 <img src="stamp_logo.svg" alt="stamp_logo">
-            </div>
+            </div> -->
 
             <div class="illustration" style="--i:5">
                 <img src="location_date_card.svg" alt="location_date_card">
