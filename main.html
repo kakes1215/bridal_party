@@ -204,15 +204,21 @@
     .collage>* {
         min-width: 0;
         min-height: 0;
+    }
+
+    /* ---------- REVEAL ON SCROLL ---------- */
+    .collage>*,
+    .reveal-on-scroll {
         opacity: 0;
     }
 
-    .content.show .collage>* {
+    .collage>*.in-view,
+    .reveal-on-scroll.in-view {
         animation: emergeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
-        animation-delay: calc(var(--i) * 0.12s);
+        animation-delay: calc(var(--i, 0) * 0.12s);
     }
 
-    .content.show .collage>.envelope {
+    .collage>.envelope.in-view {
         animation: riseIn 0.7s ease both;
         animation-delay: 0s;
     }
@@ -880,9 +886,9 @@
 
         <!--MORE DETAILS-->
         <section class="more-details">
-            <h2 class="md-heading">More Details</h2>
+            <h2 class="md-heading reveal-on-scroll" style="--i:0">More Details</h2>
             <div class="md-row">
-                <div class="md-col">
+                <div class="md-col reveal-on-scroll" style="--i:1">
                     <svg class="md-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round">
                         <path d="M10 14 H38 V20 H10 Z" />
@@ -896,7 +902,7 @@
                     <p class="md-text">Artist and appointment time are still being finalized.</p>
                     <p class="md-note">Details coming soon</p>
                 </div>
-                <div class="md-col">
+                <div class="md-col reveal-on-scroll" style="--i:2">
                     <svg class="md-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round">
                         <path
@@ -906,7 +912,7 @@
                     <p class="md-text">Cost and event attendance expectations will be shared closer to the date.</p>
                     <p class="md-note">Details coming soon</p>
                 </div>
-                <div class="md-col">
+                <div class="md-col reveal-on-scroll" style="--i:3">
                     <span class="md-dress-chip" style="background-color: #92946f;"></span>
                     <h3 class="md-title">Dress</h3>
                     <p class="md-text">Variety of colors + styles from Azazie.</p>
@@ -915,7 +921,7 @@
         </section>
 
         <!--RSVP FORM-->
-        <section class="rsvp-section">
+        <section class="rsvp-section reveal-on-scroll">
             <h2 class="rsvp-heading">Say Yes!</h2>
             <form class="rsvp-form" action="https://formspree.io/f/mnpvpqwd" method="POST">
                 <div>
@@ -941,7 +947,7 @@
             </form>
         </section>
 
-        <div class="reset-wrap">
+        <div class="reset-wrap reveal-on-scroll">
             <button class="env" id="resetBtn">Return to envelope</button>
         </div>
     </div>
@@ -953,6 +959,18 @@
     const content = document.getElementById("content");
     const envelopeBtn = document.getElementById("envelopeBtn");
     const resetBtn = document.getElementById("resetBtn");
+
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("in-view");
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.2, rootMargin: "0px 0px -10% 0px" });
+
+    document.querySelectorAll(".collage > *, .reveal-on-scroll")
+        .forEach((el) => revealObserver.observe(el));
 
     envelopeBtn.addEventListener("click", () => {
         intro.classList.add("closing");
